@@ -227,8 +227,14 @@ summary:focus-visible,
 /* Progressive reveal when JS is off or reduced motion enabled */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(var(--space-sm));
-  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+  transform: translateY(40px) scale(0.98);
+  transition: opacity 0.8s var(--ease-out), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Word-by-word headline pieces (animated by GSAP) */
+.w {
+  display: inline-block;
+  will-change: transform;
 }
 
 .js [data-reveal].is-in {
