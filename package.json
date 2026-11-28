@@ -1,0 +1,19 @@
+{
+  "name": "lintasa-web",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "gsap": "^3.12.7",
+    "lenis": "^1.1.19"
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4",
+    "vite": "^6.0.11"
+  }
+}

@@ -1,0 +1,249 @@
+/* Base reset, accessible interaction affordances, and CSS iPhone 16 device frame */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  scroll-padding-top: 72px;
+  overflow-x: clip;
+  scrollbar-color: var(--color-ink-2) var(--color-surface);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 400;
+  line-height: 1.6;
+  font-synthesis: none;
+  overflow-x: clip;
+  caret-color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-stabilo);
+  color: var(--color-ink);
+}
+
+/* Highlighter swipe: the signature mark for prices and promises */
+.stabilo {
+  background-color: transparent;
+  color: inherit;
+  background-image: linear-gradient(100deg, transparent 0.2em, var(--color-stabilo) 0.3em, var(--color-stabilo) calc(100% - 0.3em), transparent calc(100% - 0.15em));
+  background-size: 100% 0.62em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  padding-inline: 0.12em;
+  margin-inline: -0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+dl,
+dt,
+dd,
+figure,
+ul {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-display);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  max-width: 13ch;
+}
+
+h2 {
+  font-size: var(--text-section);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  max-width: 20ch;
+}
+
+h3 {
+  font-size: var(--text-title);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+p,
+dd {
+  text-wrap: pretty;
+  max-width: 60ch;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+a[href],
+button:not(:disabled),
+[role="tab"]:not([aria-disabled="true"]),
+summary {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="tab"]:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-md);
+  top: calc(-1 * var(--space-3xl));
+  z-index: var(--z-modal);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-nested);
+  background-color: var(--color-stabilo);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  top: var(--space-md);
+}
+
+/* Thin CSS iPhone 16 device frame (user-approved waive 47b) wrapping sharp 2x Figma screens */
+.phone-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: var(--space-xs);
+  border: 0;
+  border-radius: var(--radius-phone);
+  background-color: var(--color-phone-bezel);
+  box-shadow: 0 0 0 1px var(--color-phone-rim), var(--shadow-phone);
+}
+
+.phone-frame--light {
+  box-shadow: 0 0 0 1px var(--color-phone-rim), var(--shadow-phone-light);
+}
+
+.phone-frame__island {
+  position: absolute;
+  top: var(--space-md);
+  left: 50%;
+  z-index: var(--z-raised);
+  width: 28%;
+  height: var(--space-sm);
+  transform: translateX(-50%);
+  border-radius: var(--radius-chip);
+  background-color: var(--color-phone-bezel);
+  pointer-events: none;
+}
+
+.phone-frame__screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-phone-inner);
+  background-color: var(--color-surface);
+  overflow: hidden;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.phone-frame__screen img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 393 / 852;
+  object-fit: cover;
+}
+
+.phone-frame__screen:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Progressive reveal when JS is off or reduced motion enabled */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--space-sm));
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .phone-frame__screen {
+    transition: none;
+  }
+}

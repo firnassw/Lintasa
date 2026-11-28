@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LINTASA, Tahu Harga Sebelum Berobat</title>
+  <meta name="description" content="LINTASA menaruh harga tiga faskes berdampingan sebelum Anda berangkat, menandai booking Pending sampai klinik mengonfirmasi, dan memisahkan hasil RS dari unggahan pribadi.">
+  <meta name="theme-color" content="#B6D9F7">
+
+  <link rel="icon" href="assets/favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="assets/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;600&family=Nunito:wght@700;800;900&display=swap">
+
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/sections.css">
+
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Langsung ke konten</a>
+
+  <header class="site-header" id="site-header" data-theme="blue">
+    <div class="container header-bar">
+      <a href="#top" class="brand-link" aria-label="Beranda LINTASA">
+        <img class="logo-for-dark" src="assets/lintasa-horizontal-on-dark.svg" width="124" height="28" alt="LINTASA">
+        <img class="logo-for-light" src="assets/lintasa-horizontal.svg" width="124" height="28" alt="LINTASA">
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigasi utama">
+        <a class="nav-link" href="#cara-kerja">Cara kerja</a>
+        <a class="nav-link" href="#fitur">Fitur</a>
+        <a class="nav-link" href="#jelajah">Layar</a>
+        <a class="nav-link" href="#tanya">Tanya</a>
+        <a class="nav-link nav-link--cta" href="#unduh">Unduh LINTASA</a>
+      </nav>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="container">
+        <ul class="mobile-menu__list">
+          <li><a href="#cara-kerja">Cara kerja</a></li>
+          <li><a href="#fitur">Fitur</a></li>
+          <li><a href="#jelajah">Layar</a></li>
+          <li><a href="#tanya">Tanya</a></li>
+          <li><a href="#unduh">Unduh LINTASA</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Full-bleed brand-blue hero: giant headline, spoken-question chips, phone + receipt -->
+    <section class="hero" id="hero" data-header-theme="blue">
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <h1>Tahu harganya sebelum berangkat.</h1>
+            <p class="hero__lead">Cek darah yang sama bisa beda Rp110.000 antar klinik. LINTASA menaruh harga, jarak, dan jadwal tiga faskes berdampingan, lalu Anda yang pilih.</p>
+            <a class="btn btn--primary btn--lg" href="#unduh">
+              <img src="assets/lintasa-symbol-on-dark.svg" width="20" height="20" alt="" aria-hidden="true">
+              Unduh LINTASA, gratis
+            </a>
+          </div>
+
+          <div class="hero__stage">
+            <ul class="hero__chips" aria-label="Contoh pertanyaan yang dijawab LINTASA">
+              <li class="say-chip" style="--tilt: -3deg;">“Cek darah terdekat berapa?”</li>
+              <li class="say-chip" style="--tilt: 2deg;">“Jadwal besok udah pasti?”</li>
+              <li class="say-chip" style="--tilt: -1.5deg;">“Hasil lab Mei di mana?”</li>
+            </ul>
+
+            <div class="hero__phone">
+              <div class="phone-frame">
+                <span class="phone-frame__island" aria-hidden="true"></span>
+                <button type="button" class="phone-frame__screen" data-zoom-src="assets/screens/d02-comparison.png" data-zoom-title="Perbandingan 3 Faskes" aria-label="Perbesar layar perbandingan">
+                  <img src="assets/screens/d02-comparison.png" width="786" height="1704" alt="Layar perbandingan biaya tiga fasilitas kesehatan" fetchpriority="high">
+                </button>
+              </div>
+            </div>
+
+            <div class="hero__receipt" aria-hidden="true">
+              <span class="hero__receipt-label">Selisih harga</span>
+              <strong>Rp110.000</strong>
+              <span class="hero__receipt-sub">Cek darah · 3 faskes</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="icon-strip">
+          <li class="icon-strip__item">
+            <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M3 12.5V4a1 1 0 0 1 1-1h8.5L21 11.5 12.5 20 3 12.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg>
+            <div><strong>Harga dulu</strong><span>Tetap atau estimasi</span></div>
+          </li>
+          <li class="icon-strip__item">
+            <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><strong>Status jujur</strong><span>Pending sampai pasti</span></div>
+          </li>
+          <li class="icon-strip__item">
+            <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 14h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <div><strong>Arsip rapi</strong><span>Hasil RS terpisah</span></div>
+          </li>
+          <li class="icon-strip__item">
+            <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><strong>Izin di tangan Anda</strong><span>Cabut kapan saja</span></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. Centered statement + cloud of real questions -->
+    <section class="band band--center" id="cara-kerja" data-header-theme="light">
+      <div class="container">
+        <div class="band__head band__head--center" data-reveal>
+          <h2>Seperti tanya teman yang kerja di klinik.</h2>
+          <p class="band__lead">Cari faskes, bandingkan biaya, booking, dan simpan hasil lab di satu aplikasi. Tidak perlu lagi chat tiga admin dan menunggu dibalas.</p>
+        </div>
+
+        <ul class="ask-cloud" aria-label="Hal yang bisa Anda tanyakan" data-reveal>
+          <li style="--tilt: -2deg;">Cek darah berapa?</li>
+          <li style="--tilt: 1.5deg;">Yang paling dekat mana?</li>
+          <li style="--tilt: -1deg;">Ada slot hari ini?</li>
+          <li style="--tilt: 2deg;">Harganya tetap atau estimasi?</li>
+          <li style="--tilt: -1.5deg;">Jadwal udah dikonfirmasi?</li>
+          <li style="--tilt: 1deg;">PDF lab bulan lalu</li>
+          <li style="--tilt: -2deg;">Gula 94 itu normal?</li>
+          <li style="--tilt: 1.5deg;">LDL itu apa?</li>
+          <li style="--tilt: -1deg;">Paket lengkap beda berapa?</li>
+          <li style="--tilt: 2deg;">Matikan ringkasan asisten</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Scenario: before leaving (charcoal, full-bleed) -->
+    <section class="scene scene--dark" id="harga" data-header-theme="dark">
+      <div class="container scene__grid">
+        <div class="scene__demo" data-reveal>
+          <div class="price-board">
+            <p class="price-board__label">Cek darah · 3 faskes terdekat</p>
+            <ul class="price-rows">
+              <li class="price-row" style="--w: 100%;">
+                <span class="price-row__name">RSUP Sardjito <em>2,4 km</em></span>
+                <span class="price-row__amt">Rp185.000</span>
+                <span class="price-row__bar" aria-hidden="true"></span>
+              </li>
+              <li class="price-row" style="--w: 81%;">
+                <span class="price-row__name">Klinik Sentosa <em>estimasi</em></span>
+                <span class="price-row__amt">Rp150.000</span>
+                <span class="price-row__bar" aria-hidden="true"></span>
+              </li>
+              <li class="price-row price-row--best" style="--w: 41%;">
+                <span class="price-row__name">Klinik Sehat <em>1,2 km</em></span>
+                <span class="price-row__amt">Rp75.000</span>
+                <span class="price-row__bar" aria-hidden="true"></span>
+              </li>
+            </ul>
+
+            <div class="compare-tabs" role="group" aria-label="Urutkan perbandingan faskes">
+              <button type="button" class="compare-tab" data-compare-mode="termurah" aria-pressed="true">Termurah</button>
+              <button type="button" class="compare-tab" data-compare-mode="terdekat" aria-pressed="false">Terdekat</button>
+              <button type="button" class="compare-tab" data-compare-mode="tercepat" aria-pressed="false">Tercepat</button>
+            </div>
+            <p class="compare-winner" id="compare-winner-text" aria-live="polite">Klinik Sehat · Rp75.000 (Harga tetap)</p>
+            <p class="price-board__note">Contoh dari prototipe LINTASA.</p>
+          </div>
+        </div>
+
+        <div class="scene__copy" data-reveal>
+          <p class="scene__who">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>
+            Anda, sebelum berangkat
+          </p>
+          <h2 class="quote">Cek darah di dekat sini berapa?</h2>
+          <p class="scene__text">Tiga faskes terdekat muncul berdampingan, lengkap dengan harga, jarak, dan slot kosong. Harga tetap dan estimasi diberi label berbeda, jadi Anda tahu mana yang pasti. Termurah belum tentu tercepat, dan Anda yang memutuskan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Scenario: after booking (light brand blue, full-bleed) -->
+    <section class="scene scene--pink" id="booking" data-header-theme="pink">
+      <div class="container scene__grid scene__grid--reverse">
+        <div class="scene__copy" data-reveal>
+          <p class="scene__who">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Anda, malam sebelum kontrol
+          </p>
+          <h2 class="quote">Jadwal besok udah pasti?</h2>
+          <p class="scene__text">Selama klinik belum mengonfirmasi, booking Anda ditulis Pending. Begitu dikonfirmasi, statusnya berubah jadi Confirmed. Tidak ada "berhasil" palsu, jadi Anda tidak datang sia-sia.</p>
+
+          <div class="booking-state-tabs" role="group" aria-label="Ubah pratinjau status booking">
+            <button type="button" class="booking-state-btn" data-booking-state="pending" aria-pressed="true">
+              <span class="status-dot status-dot--pending" aria-hidden="true"></span>
+              <span>Pending</span>
+            </button>
+            <button type="button" class="booking-state-btn" data-booking-state="confirmed" aria-pressed="false">
+              <span class="status-dot status-dot--confirmed" aria-hidden="true"></span>
+              <span>Confirmed</span>
+            </button>
+          </div>
+          <p class="booking-state-note" id="booking-state-note" aria-live="polite">Menunggu konfirmasi klinik.</p>
+        </div>
+
+        <div class="scene__demo scene__demo--phone" data-reveal>
+          <div class="phone-frame">
+            <span class="phone-frame__island" aria-hidden="true"></span>
+            <button type="button" class="phone-frame__screen" id="booking-phone-zoom" data-zoom-src="assets/screens/e05-pending.png" data-zoom-title="Status Booking Pending" aria-label="Perbesar layar status booking">
+              <img id="booking-phone-img" src="assets/screens/e05-pending.png" width="786" height="1704" alt="Layar status booking LINTASA" loading="lazy">
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Colourful scenario cards -->
+    <section class="band" id="fitur" data-header-theme="light">
+      <div class="container">
+        <div class="card-grid">
+          <!-- Archive (blue) -->
+          <article class="say-card say-card--blue" data-reveal>
+            <p class="scene__who">Anda, mencari hasil lab</p>
+            <h3 class="quote">PDF lab bulan lalu di mana?</h3>
+            <p class="say-card__text">Semua hasil tersimpan di satu lini masa. Hasil dari RS mitra diberi label Terverifikasi, file yang Anda unggah sendiri diberi label berbeda.</p>
+            <ul class="mini-list">
+              <li>
+                <span><strong>Darah lengkap</strong><small>12 Mei · RSUP Dr. Sardjito</small></span>
+                <span class="verif-pill verif-pill--provider">Terverifikasi</span>
+              </li>
+              <li>
+                <span><strong>Resep kontrol</strong><small>28 Apr · foto pribadi</small></span>
+                <span class="verif-pill verif-pill--self">Diunggah sendiri</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Package price (lime, best value) -->
+          <article class="say-card say-card--lime" data-reveal>
+            <p class="scene__who">Anda, memilih paket</p>
+            <h3 class="quote">Paket lengkap beda berapa?</h3>
+            <p class="say-card__text">Ganti paket, dan harga di tombol langsung ikut berubah. Tidak ada biaya yang muncul belakangan.</p>
+            <div class="mini-card">
+              <div class="variant-list" role="radiogroup" aria-label="Pilih paket layanan">
+                <input class="sr-only variant-radio" type="radio" name="paket" id="var-dasar" data-variant="Paket Dasar" data-price="Rp185.000" checked>
+                <label class="variant-opt" for="var-dasar">
+                  <span class="variant-opt__meta">
+                    <span class="variant-opt__name">Paket Dasar</span>
+                    <span class="variant-opt__desc">Darah dan trombosit</span>
+                  </span>
+                  <span class="variant-opt__price">Rp185.000</span>
+                </label>
+
+                <input class="sr-only variant-radio" type="radio" name="paket" id="var-lengkap" data-variant="Paket Lengkap" data-price="Rp340.000">
+                <label class="variant-opt" for="var-lengkap">
+                  <span class="variant-opt__meta">
+                    <span class="variant-opt__name">Paket Lengkap</span>
+                    <span class="variant-opt__desc">Darah, gula, kolesterol</span>
+                  </span>
+                  <span class="variant-opt__price">Rp340.000</span>
+                </label>
+              </div>
+              <button type="button" class="btn btn--primary btn--full" id="variant-cta">Booking Rp185.000</button>
+              <p class="variant-feedback" id="variant-feedback" aria-live="polite"></p>
+            </div>
+          </article>
+
+          <!-- Lab chart (charcoal) -->
+          <article class="say-card say-card--dark" data-reveal>
+            <p class="scene__who">Anda, membaca hasil</p>
+            <h3 class="quote">Gula 94 itu normal?</h3>
+            <p class="say-card__text">Grafik memakai warna netral dan selalu menampilkan rentang acuan. Angka normal tidak diwarnai merah.</p>
+            <div class="mini-card">
+              <svg class="chart-svg" viewBox="0 0 420 132" width="420" height="132" role="img" aria-label="Grafik tren glukosa darah puasa dalam rentang acuan 70 sampai 99 mg/dL">
+                <rect x="24" y="28" width="372" height="62" rx="8" fill="#B6D9F7" opacity="0.55"/>
+                <polyline fill="none" stroke="#5B8DB8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="56,62 156,46 264,54 368,66"/>
+                <circle class="chart-dot" data-dot-idx="0" cx="56" cy="62" r="5" fill="#23262F"/>
+                <circle class="chart-dot" data-dot-idx="1" cx="156" cy="46" r="5" fill="#23262F"/>
+                <circle class="chart-dot is-active" data-dot-idx="2" cx="264" cy="54" r="7" fill="#5B8DB8"/>
+                <circle class="chart-dot" data-dot-idx="3" cx="368" cy="66" r="5" fill="#23262F"/>
+                <text x="56" y="116" font-size="11" fill="#4B5563" text-anchor="middle">3 Mar</text>
+                <text x="156" y="116" font-size="11" fill="#4B5563" text-anchor="middle">14 Apr</text>
+                <text x="264" y="116" font-size="11" fill="#4B5563" text-anchor="middle">12 Mei</text>
+                <text x="368" y="116" font-size="11" fill="#4B5563" text-anchor="middle">28 Jun</text>
+              </svg>
+              <div class="chart-points" role="group" aria-label="Pilih tanggal pemeriksaan">
+                <button type="button" class="chart-pt-btn" data-pt-idx="0" data-pt="3 Mar: 92 mg/dL (acuan 70–99)" aria-pressed="false">3 Mar</button>
+                <button type="button" class="chart-pt-btn" data-pt-idx="1" data-pt="14 Apr: 96 mg/dL (acuan 70–99)" aria-pressed="false">14 Apr</button>
+                <button type="button" class="chart-pt-btn" data-pt-idx="2" data-pt="12 Mei: 94 mg/dL (acuan 70–99)" aria-pressed="true">12 Mei</button>
+                <button type="button" class="chart-pt-btn" data-pt-idx="3" data-pt="28 Jun: 91 mg/dL (acuan 70–99)" aria-pressed="false">28 Jun</button>
+              </div>
+              <p class="chart-readout" id="chart-readout" aria-live="polite">12 Mei: 94 mg/dL (acuan 70–99)</p>
+            </div>
+          </article>
+
+          <!-- Privacy (pink) -->
+          <article class="say-card say-card--pink" data-reveal>
+            <p class="scene__who">Anda, soal privasi</p>
+            <h3 class="quote">Matikan ringkasan asisten.</h3>
+            <p class="say-card__text">Setiap izin diatur sendiri-sendiri. Mencabut satu izin tidak memblokir fitur lain. Coba matikan salah satunya.</p>
+            <div class="consent-rows">
+              <div class="consent-row">
+                <div class="consent-row__info">
+                  <span class="consent-row__title" id="lbl-provider">Integrasi Provider</span>
+                  <span class="consent-row__sub">Hasil RS mitra</span>
+                </div>
+                <div class="switch-wrap">
+                  <span class="switch-state-text" id="txt-provider">Aktif</span>
+                  <button type="button" class="consent-switch" role="switch" aria-checked="true" aria-labelledby="lbl-provider" data-switch-target="txt-provider">
+                    <span class="switch-track"><span class="switch-knob"></span></span>
+                  </button>
+                </div>
+              </div>
+              <div class="consent-row">
+                <div class="consent-row__info">
+                  <span class="consent-row__title" id="lbl-assistant">Ringkasan Asisten</span>
+                  <span class="consent-row__sub">Dokumen pilihan</span>
+                </div>
+                <div class="switch-wrap">
+                  <span class="switch-state-text" id="txt-assistant">Aktif</span>
+                  <button type="button" class="consent-switch" role="switch" aria-checked="true" aria-labelledby="lbl-assistant" data-switch-target="txt-assistant">
+                    <span class="switch-track"><span class="switch-knob"></span></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Assistant (full width, paper) -->
+          <article class="say-card say-card--paper say-card--wide" data-reveal>
+            <div class="say-card__split">
+              <div>
+                <p class="scene__who">Anda, ke asisten</p>
+                <h3 class="quote">LDL itu apa?</h3>
+                <p class="say-card__text">Asisten menjelaskan istilah di hasil lab dengan bahasa sehari-hari. Ia tidak mendiagnosis, dan selalu mengarahkan Anda ke dokter untuk keputusan medis.</p>
+              </div>
+              <div class="chat-demo" aria-label="Contoh percakapan dengan asisten">
+                <p class="chat-bubble chat-bubble--me">LDL 118 di hasil lab saya itu apa?</p>
+                <p class="chat-bubble chat-bubble--bot">LDL sering disebut "kolesterol jahat". Di hasil Anda, rentang acuannya tertulis di bawah 100 mg/dL. Diskusikan angka ini dengan dokter Anda saat kontrol.</p>
+                <p class="chat-note">Bukan diagnosis medis.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Screen showcase -->
+    <section class="band band--center band--tight" id="jelajah" data-header-theme="light">
+      <div class="container">
+        <div class="band__head band__head--center" data-reveal>
+          <h2>Satu aplikasi, dari cek harga sampai baca hasil lab.</h2>
+          <p class="band__lead" id="showcase-caption" aria-live="polite">Jadwal mendatang dan pintasan utama.</p>
+        </div>
+
+        <div class="showcase-stage" id="showcase-stage">
+          <div class="showcase-side showcase-side--far">
+            <button type="button" class="showcase-thumb" data-slot="-2" aria-label="Pilih layar Hasil Lab">
+              <img src="assets/screens/g01-insights.png" width="786" height="1704" alt="Hasil Lab" loading="lazy">
+            </button>
+          </div>
+          <div class="showcase-side">
+            <button type="button" class="showcase-thumb" data-slot="-1" aria-label="Pilih layar Asisten">
+              <img src="assets/screens/i02-chat.png" width="786" height="1704" alt="Asisten" loading="lazy">
+            </button>
+          </div>
+
+          <div class="showcase-center">
+            <div class="phone-frame phone-frame--light">
+              <span class="phone-frame__island" aria-hidden="true"></span>
+              <button type="button" class="phone-frame__screen" id="showcase-zoom-trigger" data-zoom-src="assets/screens/b01-home.png" data-zoom-title="Beranda LINTASA" aria-label="Perbesar layar aktif">
+                <img id="showcase-active-img" src="assets/screens/b01-home.png" width="786" height="1704" alt="Layar Beranda aplikasi LINTASA" loading="lazy">
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-side">
+            <button type="button" class="showcase-thumb" data-slot="1" aria-label="Pilih layar Cari Faskes">
+              <img src="assets/screens/c01-healthcare.png" width="786" height="1704" alt="Cari Faskes" loading="lazy">
+            </button>
+          </div>
+          <div class="showcase-side showcase-side--far">
+            <button type="button" class="showcase-thumb" data-slot="2" aria-label="Pilih layar Bandingkan">
+              <img src="assets/screens/d02-comparison.png" width="786" height="1704" alt="Bandingkan" loading="lazy">
+            </button>
+          </div>
+        </div>
+
+        <div class="showcase-pills" role="group" aria-label="Pilih layar aplikasi">
+          <button type="button" class="showcase-pill" data-showcase-idx="0" aria-pressed="true">Beranda</button>
+          <button type="button" class="showcase-pill" data-showcase-idx="1" aria-pressed="false">Cari Faskes</button>
+          <button type="button" class="showcase-pill" data-showcase-idx="2" aria-pressed="false">Bandingkan</button>
+          <button type="button" class="showcase-pill" data-showcase-idx="3" aria-pressed="false">Booking</button>
+          <button type="button" class="showcase-pill" data-showcase-idx="4" aria-pressed="false">Hasil Lab</button>
+          <button type="button" class="showcase-pill" data-showcase-idx="5" aria-pressed="false">Asisten</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="band band--faq" id="tanya" data-header-theme="light">
+      <div class="container faq-grid">
+        <div class="faq-head" data-reveal>
+          <h2>Pertanyaan, dijawab.</h2>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>Apakah LINTASA gratis? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Ya. Cari faskes, bandingkan biaya, dan arsip medis gratis.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Seberapa akurat harganya? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Harga dari faskes ditandai Harga tetap. Kalau faskes hanya memberi kisaran, harganya ditandai Estimasi.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Kenapa status booking awalnya Pending? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Booking menunggu konfirmasi resmi faskes sebelum menjadi Confirmed.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Apa beda Terverifikasi dan Diunggah sendiri? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Terverifikasi berasal dari mitra RS. Diunggah sendiri adalah file pribadi Anda.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Apakah asisten bisa mendiagnosis? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Tidak. Asisten menjelaskan istilah umum dan bukan pengganti dokter.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Tersedia di perangkat apa? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Tersedia di App Store (iOS) dan Google Play (Android).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Closing -->
+    <section class="closing-band" id="unduh" data-header-theme="dark">
+      <div class="container closing-wrap">
+        <img class="closing-app-icon" src="assets/lintasa-app-icon-duotone.svg" width="88" height="88" alt="App icon LINTASA" loading="lazy">
+        <h2>Cek harganya dulu. Baru berangkat.</h2>
+        <p class="closing-sub">Gratis untuk iOS dan Android.</p>
+        <div class="closing-actions">
+          <button type="button" class="btn btn--primary btn--lg" data-store="App Store (iOS)">App Store</button>
+          <button type="button" class="btn btn--quiet-dark btn--lg" data-store="Google Play (Android)">Google Play</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bar">
+      <div class="footer-brand">
+        <a href="#top" class="footer-logo" aria-label="Kembali ke atas halaman LINTASA">
+          <img src="assets/lintasa-horizontal.svg" width="112" height="25" alt="LINTASA">
+        </a>
+        <p class="footer-disclaimer">LINTASA bukan layanan darurat. Dalam keadaan darurat, hubungi layanan darurat setempat.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#cara-kerja">Cara kerja</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#jelajah">Layar</a>
+        <a href="#tanya">Tanya</a>
+        <a href="#unduh">Unduh</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="screen-dialog" id="screen-dialog" aria-labelledby="dialog-title">
+    <div class="screen-dialog__head">
+      <h3 id="dialog-title">Pratinjau layar</h3>
+      <button type="button" class="screen-dialog__close" data-dialog-close>Tutup</button>
+    </div>
+    <img class="screen-dialog__img" id="dialog-img" width="786" height="1704" src="assets/screens/b01-home.png" alt="Pratinjau Beranda LINTASA">
+  </dialog>
+
+  <dialog class="screen-dialog download-dialog" id="download-dialog" aria-labelledby="download-dialog-title">
+    <div class="screen-dialog__head">
+      <h3 id="download-dialog-title">Unduh LINTASA</h3>
+      <button type="button" class="screen-dialog__close" data-download-close>Tutup</button>
+    </div>
+    <div class="download-dialog__body">
+      <p class="download-dialog__platform" id="download-dialog-platform"></p>
+      <img src="assets/qr-prototype.svg" width="168" height="168" alt="Kode QR instalasi aplikasi LINTASA" loading="lazy">
+      <p class="download-dialog__note">Pindai QR untuk menginstal.</p>
+    </div>
+  </dialog>
+</body>
+</html>
