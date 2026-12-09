@@ -16,10 +16,12 @@
   </p>
 
   <p>
+    <img src="https://img.shields.io/badge/React-19-23262F?style=flat-square&logo=react&logoColor=B6D9F7" alt="React 19" />
+    <img src="https://img.shields.io/badge/TypeScript-Strict-23262F?style=flat-square&logo=typescript&logoColor=B6D9F7" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-v4-23262F?style=flat-square&logo=tailwindcss&logoColor=B6D9F7" alt="Tailwind CSS v4" />
     <img src="https://img.shields.io/badge/Vite-6.0-23262F?style=flat-square&logo=vite&logoColor=C9F08A" alt="Vite 6" />
     <img src="https://img.shields.io/badge/GSAP-3.12-23262F?style=flat-square&logo=greensock&logoColor=C9F08A" alt="GSAP 3" />
     <img src="https://img.shields.io/badge/Lenis-Smooth_Scroll-23262F?style=flat-square" alt="Lenis" />
-    <img src="https://img.shields.io/badge/CSS-OKLCH_Tokens-B6D9F7?style=flat-square&labelColor=23262F" alt="CSS OKLCH Tokens" />
   </p>
 
   <p>
@@ -109,7 +111,7 @@ Setiap elemen antarmuka pada website dan aplikasi **LINTASA** tunduk pada aturan
 
 ## Sistem Visual
 
-Token warna didefinisikan dalam ruang warna **OKLCH** pada [`src/styles/tokens.css`](./src/styles/tokens.css) untuk menjaga kontras konsisten di layar modern.
+Token warna didefinisikan dalam ruang warna **OKLCH** melalui blok `@theme` **Tailwind CSS v4** pada [`src/styles/index.css`](./src/styles/index.css) untuk menjaga kontras konsisten di layar modern.
 
 | Peran | Hex | Kegunaan Utama |
 | :--- | :--- | :--- |
@@ -128,9 +130,10 @@ Token warna didefinisikan dalam ruang warna **OKLCH** pada [`src/styles/tokens.c
 
 ```text
 .
-├── index.html                  # Dokumen HTML semantik (8 bagian + dialog lightbox & QR)
-├── package.json                # Konfigurasi Vite 6, GSAP, Lenis, dan qrcode
-├── vite.config.js              # Konfigurasi base path relatif ('./') untuk static hosting
+├── index.html                  # Dokumen HTML root & metadata font/PWA
+├── package.json                # React 19, TypeScript, Tailwind CSS v4, Vite 6, GSAP, Lenis
+├── tsconfig.json               # Konfigurasi TypeScript strict mode
+├── vite.config.ts              # Konfigurasi React + Tailwind v4 plugin & base path './'
 ├── public/
 │   └── assets/
 │       ├── lintasa-*.svg       # Logo horizontal, simbol L, dan app icon resmi
@@ -139,11 +142,15 @@ Token warna didefinisikan dalam ruang warna **OKLCH** pada [`src/styles/tokens.c
 │       ├── photos/             # Foto dokter dan profil pasien
 │       └── screens/            # 24 tangkapan layar aplikasi mobile 2x (786 x 1704 px)
 └── src/
-    ├── main.js                 # Adaptive header, GSAP + Lenis, dan kontrol interaktif UI
+    ├── main.tsx                # Entry point React 19 StrictMode
+    ├── App.tsx                 # Komposisi 8 bagian, modal dialog, & lifecycle animasi
+    ├── data/
+    │   └── lintasa.ts          # Data & tipe TypeScript (faskes, booking, lab, layar, FAQ)
+    ├── hooks/
+    │   └── useMotionAnimations.ts  # Integrasi GSAP ScrollTrigger + Lenis dengan StrictMode cleanup
+    ├── components/             # Komponen UI modular (Header, Hero, PriceBoard, Showcase, Dialog)
     └── styles/
-        ├── tokens.css          # Variabel OKLCH, skala tipografi fluid, dan token spacing
-        ├── base.css            # Reset, fokus aksesibilitas, dan komponen .phone-frame
-        └── sections.css        # Tata letak 8 bagian, dialog, dan breakpoint responsif
+        └── index.css           # Tailwind CSS v4 @theme OKLCH tokens & layer primitives
 ```
 
 ---
@@ -169,14 +176,15 @@ npm run dev
 | Perintah | Deskripsi |
 | :--- | :--- |
 | `npm run dev` | Menjalankan server Vite lokal di `http://127.0.0.1:4173`. |
-| `npm run build` | Mengompilasi bundel produksi statis ke folder `dist/`. |
+| `npm run typecheck` | Menjalankan pengecekan tipe TypeScript (`tsc --noEmit`). |
+| `npm run build` | Mengecek tipe lalu mengompilasi bundel produksi statis ke folder `dist/`. |
 | `npm run preview` | Menjalankan pratinjau hasil build produksi di `http://127.0.0.1:4173`. |
 
 ---
 
 ## Deploy
 
-Karena [`vite.config.js`](./vite.config.js) sudah menggunakan `base: './'`, hasil build di `dist/` siap langsung dideploy ke **Vercel**, **Netlify**, atau static host lain tanpa konfigurasi tambahan:
+Karena [`vite.config.ts`](./vite.config.ts) sudah menggunakan `base: './'`, hasil build di `dist/` siap langsung dideploy ke **Vercel**, **Netlify**, atau static host lain tanpa konfigurasi tambahan:
 
 | Pengaturan | Nilai |
 | :--- | :--- |
