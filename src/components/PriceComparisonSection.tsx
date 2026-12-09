@@ -28,12 +28,12 @@ export function PriceComparisonSection() {
   };
 
   return (
-    <section className="scene scene--dark overflow-clip bg-charcoal py-32 text-on-dark max-[42rem]:py-16" id="harga" data-header-theme="dark">
-      <div className="container-shell grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-24 max-[68rem]:grid-cols-1">
+    <section className="scene scene--dark overflow-clip bg-charcoal py-32 text-on-dark max-[42rem]:py-12" id="harga" data-header-theme="dark">
+      <div className="container-shell grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-24 max-[68rem]:grid-cols-1 max-[68rem]:gap-10">
         <div className="flex justify-center" data-reveal>
           <div
             ref={boardRef}
-            className="price-board receipt-jagged flex w-full max-w-[440px] -rotate-[1.5deg] flex-col gap-4 bg-surface p-10 pb-[50px] text-ink max-[42rem]:p-6 max-[42rem]:pb-[34px]"
+            className="price-board receipt-jagged flex w-full max-w-[440px] -rotate-[1.5deg] flex-col gap-4 bg-surface p-10 pb-[50px] text-ink max-[42rem]:rotate-0 max-[42rem]:p-5 max-[42rem]:pb-8"
           >
             <p className="border-b-[1.5px] border-dashed border-rule-strong pb-3 font-mono text-xs font-semibold tracking-[0.08em] text-ink-2 uppercase">
               Cek darah · 3 faskes terdekat
@@ -67,7 +67,7 @@ export function PriceComparisonSection() {
               })}
             </ul>
 
-            <div className="flex flex-wrap gap-2 border-t-[1.5px] border-dashed border-rule-strong pt-4" role="group" aria-label="Urutkan perbandingan faskes">
+            <div className="grid grid-cols-3 gap-2 border-t-[1.5px] border-dashed border-rule-strong pt-4 sm:flex sm:flex-wrap" role="group" aria-label="Urutkan perbandingan faskes">
               {COMPARE_MODES.map((cfg) => {
                 const pressed = activeMode === cfg.mode;
                 return (
@@ -76,7 +76,7 @@ export function PriceComparisonSection() {
                     type="button"
                     aria-pressed={pressed}
                     onClick={() => handleSelectMode(cfg.mode)}
-                    className={`inline-flex min-h-[44px] items-center rounded-full border px-4 font-body text-sm font-semibold whitespace-nowrap ${
+                    className={`inline-flex min-h-[44px] items-center justify-center rounded-full border px-4 font-body text-sm font-semibold whitespace-nowrap max-[42rem]:px-2 max-[42rem]:text-xs ${
                       pressed ? 'border-charcoal bg-charcoal text-on-dark' : 'border-rule-strong bg-transparent text-ink'
                     }`}
                   >
@@ -87,7 +87,7 @@ export function PriceComparisonSection() {
             </div>
             <p
               ref={winnerRef}
-              className="compare-winner self-start bg-lime px-3 py-2 font-mono text-sm font-semibold"
+              className="compare-winner self-start bg-lime px-3 py-2 font-mono text-sm font-semibold max-[42rem]:w-full max-[42rem]:text-xs"
               id="compare-winner-text"
               aria-live="polite"
             >
@@ -97,7 +97,7 @@ export function PriceComparisonSection() {
           </div>
         </div>
 
-        <div className="flex flex-col items-start gap-6" data-reveal>
+        <div className="flex flex-col items-start gap-6 max-[68rem]:order-first max-[42rem]:gap-4" data-reveal>
           <p className="inline-flex items-center gap-2 text-sm font-semibold text-on-dark-muted">
             <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true">
               <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" strokeWidth={2} />

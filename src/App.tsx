@@ -1,9 +1,12 @@
 import { useRef, useState } from 'react';
 import type { ZoomScreen } from './data/lintasa';
 import { useMotionAnimations } from './hooks/useMotionAnimations';
+import { OpeningCurtain } from './components/OpeningCurtain';
+import { CustomCursor } from './components/CustomCursor';
 import { SiteHeader } from './components/SiteHeader';
 import { HeroSection } from './components/HeroSection';
 import { QuestionCloudSection } from './components/QuestionCloudSection';
+import { PinnedStorySection } from './components/PinnedStorySection';
 import { PriceComparisonSection } from './components/PriceComparisonSection';
 import { BookingStatusSection } from './components/BookingStatusSection';
 import { FeatureCardsSection } from './components/FeatureCardsSection';
@@ -50,6 +53,9 @@ export function App() {
 
   return (
     <div ref={rootRef}>
+      <OpeningCurtain />
+      <CustomCursor />
+
       <a className="skip-link" href="#main">
         Langsung ke konten
       </a>
@@ -59,6 +65,7 @@ export function App() {
       <main id="main">
         <HeroSection onZoom={handleOpenZoom} />
         <QuestionCloudSection />
+        <PinnedStorySection onZoom={handleOpenZoom} />
         <PriceComparisonSection />
         <BookingStatusSection onZoom={handleOpenZoom} />
         <FeatureCardsSection />

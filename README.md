@@ -77,18 +77,19 @@ Seluruh tampilan ponsel pada halaman ini menampilkan layar aplikasi **LINTASA** 
 
 ## Alur Halaman & Interaksi
 
-Halaman disusun dalam **8 bagian berirama penuh warna** dengan **Adaptive Sticky Header** (`#site-header`) yang otomatis menyelaraskan tema warna dan logo (`blue`, `light`, `dark`, `pink`) mengikuti bagian yang sedang aktif, serta otomatis tersembunyi saat pengguna menggulir ke bawah.
+Halaman disusun dalam **9 bagian berirama penuh warna** dengan **Adaptive Sticky Header** (`#site-header`) yang memiliki indikator progres scroll serta otomatis menyelaraskan tema warna dan logo (`blue`, `light`, `dark`, `pink`) mengikuti bagian yang sedang aktif, serta otomatis tersembunyi saat pengguna menggulir ke bawah.
 
 | Bagian | ID | Fokus Cerita & Komponen Interaktif |
 | :--- | :--- | :--- |
-| **1. Hero & Strip Nilai** | `#hero` | Latar Pastel Blue penuh dengan headline tegas, 3 chip pertanyaan nyata, layar `d02-comparison.png`, kartu selisih biaya `Rp110.000`, serta strip 4 keunggulan utama. |
-| **2. Awan Pertanyaan** | `#cara-kerja` | Sepuluh keluhan pasien sehari-hari dalam chip miring ringan dengan animasi masuk bertahap berbasis scroll. |
-| **3. Skenario Cek Harga** | `#harga` | Blok Charcoal penuh dengan papan harga interaktif (`Termurah`, `Terdekat`, `Tercepat`) yang menyorot pemenang dari 3 faskes (`RSUP Sardjito`, `Klinik Sentosa`, `Klinik Sehat`). |
-| **4. Skenario Booking Pasti** | `#booking` | Blok Pastel Pink penuh dengan tombol simulasi status `Pending` ↔ `Confirmed` yang langsung menukar layar ponsel (`e05-pending.png` ↔ `e05-confirmed.png`). |
-| **5. Kartu Skenario Hidup** | `#fitur` | Lima kartu skenario interaktif: sumber dokumen (`Terverifikasi` vs `Diunggah sendiri`), pemilih varian paket dengan harga CTA dinamis, grafik glukosa netral dengan titik SVG aktif, switch izin privasi independen, serta contoh percakapan Asisten. |
-| **6. Showcase 6 Layar** | `#jelajah` | Stage horizontal interaktif menampilkan layar aktif di tengah bersama 4 layar tetangga (`Beranda`, `Cari Faskes`, `Bandingkan`, `Booking`, `Hasil Lab`, `Asisten`). |
-| **7. FAQ Editorial** | `#tanya` | Enam pertanyaan kunci dengan akordeon `<details>` berpasangan judul sticky untuk kejelasan biaya, status booking, sumber data, dan batas asisten. |
-| **8. Penutup & Modal Unduh** | `#unduh` | Penutup Charcoal dengan ikon duotone resmi LINTASA, tombol App Store & Google Play yang membuka modal kode QR instalasi (`qr-prototype.svg`), serta footer putih berisi disclaimer darurat. |
+| **1. Hero & Strip Nilai** | `#hero` | Latar Pastel Blue penuh dengan pointer-reactive 3D iPhone tilt, magnetic CTA, 3 chip pertanyaan, kartu selisih biaya `Rp110.000`, serta strip 4 keunggulan utama. |
+| **2. Marquee Pertanyaan** | `#cara-kerja` | Sepuluh keluhan pasien sehari-hari dalam pita marquee dua arah yang responsif terhadap kecepatan scroll, lengkap dengan tombol Jeda/Putar gerakan. |
+| **3. Pinned iPhone Story** | `#alur` | Bab naratif scroll-pinned (`01 Cari Faskes` → `04 Hasil Lab`) dengan iPhone 16 terkunci di kanan dan tema latar berubah sinkron dengan layar aktif. |
+| **4. Skenario Cek Harga** | `#harga` | Blok Charcoal penuh dengan papan harga interaktif (`Termurah`, `Terdekat`, `Tercepat`) yang menyorot pemenang dari 3 faskes (`RSUP Sardjito`, `Klinik Sentosa`, `Klinik Sehat`). |
+| **5. Skenario Booking Pasti** | `#booking` | Blok Pastel Pink penuh dengan tombol simulasi status `Pending` ↔ `Confirmed` yang langsung menukar layar ponsel (`e05-pending.png` ↔ `e05-confirmed.png`). |
+| **6. Kartu Skenario Hidup** | `#fitur` | Lima kartu skenario interaktif: sumber dokumen (`Terverifikasi` vs `Diunggah sendiri`), pemilih varian paket dengan harga CTA dinamis, grafik glukosa netral dengan titik SVG aktif, switch izin privasi independen, serta contoh percakapan Asisten. |
+| **7. Showcase 6 Layar 3D** | `#jelajah` | Stage horizontal 3D perspective fanning menampilkan layar aktif di tengah bersama 4 layar tetangga (`Beranda`, `Cari Faskes`, `Bandingkan`, `Booking`, `Hasil Lab`, `Asisten`) dengan navigasi panah keyboard. |
+| **8. FAQ Editorial** | `#tanya` | Enam pertanyaan kunci dengan akordeon `<details>` berpasangan judul sticky untuk kejelasan biaya, status booking, sumber data, dan batas asisten. |
+| **9. Penutup & Modal Unduh** | `#unduh` | Penutup Charcoal dengan ikon duotone resmi LINTASA, magnetic button App Store & Google Play yang membuka modal kode QR instalasi (`qr-prototype.svg`), serta footer putih berisi disclaimer darurat. |
 
 > [!TIP]
 > Seluruh transisi **GSAP + ScrollTrigger** dan **Lenis** menghormati preferensi aksesibilitas sistem (`prefers-reduced-motion: reduce`), sehingga pengguna sensitif gerakan tetap mendapatkan tampilan utuh tanpa animasi berlebih.

@@ -18,10 +18,70 @@ export interface NavLinkItem {
 
 export const NAV_LINKS: readonly NavLinkItem[] = [
   { href: '#cara-kerja', label: 'Cara kerja' },
+  { href: '#alur', label: 'Alur' },
   { href: '#fitur', label: 'Fitur' },
   { href: '#jelajah', label: 'Layar' },
   { href: '#tanya', label: 'Tanya' },
   { href: '#unduh', label: 'Unduh LINTASA', isCta: true },
+];
+
+export interface StoryChapter {
+  id: string;
+  step: string;
+  label: string;
+  heading: string;
+  body: string;
+  file: string;
+  calloutLabel: string;
+  calloutValue: string;
+  theme: HeaderTheme;
+}
+
+export const STORY_CHAPTERS: readonly StoryChapter[] = [
+  {
+    id: 'cari',
+    step: '01',
+    label: 'Cari Faskes',
+    heading: 'Semua faskes sekitar, lengkap dengan tarif awal.',
+    body: 'Telusuri klinik, rumah sakit, dan lab terdekat beserta jarak dan estimasi biaya tanpa harus chat admin satu per satu.',
+    file: 'assets/screens/c01-healthcare.png',
+    calloutLabel: 'Tarif awal terbuka',
+    calloutValue: 'Mulai Rp75.000',
+    theme: 'blue',
+  },
+  {
+    id: 'bandingkan',
+    step: '02',
+    label: 'Bandingkan',
+    heading: 'Selisih Rp110.000 terlihat sebelum berangkat.',
+    body: 'Tiga faskes tampil berdampingan lengkap dengan label Harga tetap atau Estimasi, jarak tempuh, dan jadwal tersedia.',
+    file: 'assets/screens/d02-comparison.png',
+    calloutLabel: 'Perbandingan 3 faskes',
+    calloutValue: 'Selisih Rp110.000',
+    theme: 'light',
+  },
+  {
+    id: 'konfirmasi',
+    step: '03',
+    label: 'Konfirmasi',
+    heading: 'Status jujur dari Pending sampai resmi Confirmed.',
+    body: 'LINTASA menahan status di Pending hingga faskes mengonfirmasi slot Anda beserta kode booking resmi.',
+    file: 'assets/screens/e05-confirmed.png',
+    calloutLabel: 'Kode booking resmi',
+    calloutValue: 'Confirmed · 14.00 WIB',
+    theme: 'pink',
+  },
+  {
+    id: 'lab',
+    step: '04',
+    label: 'Hasil Lab',
+    heading: 'Grafik hasil lab netral tanpa warna yang bikin panik.',
+    body: 'Tren glukosa dan arsip PDF resmi rumah sakit tersimpan rapi bersama rentang acuan asli dari fasilitas pemeriksa.',
+    file: 'assets/screens/g01-insights.png',
+    calloutLabel: 'Rentang acuan asli',
+    calloutValue: '94 mg/dL · 70–99',
+    theme: 'dark',
+  },
 ];
 
 export const HERO_CHIPS = [

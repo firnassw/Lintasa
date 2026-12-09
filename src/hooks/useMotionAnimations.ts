@@ -72,12 +72,6 @@ export function useMotionAnimations(rootRef: RefObject<HTMLDivElement | null>): 
         .from('.hero__receipt', { y: 60, rotate: -14, opacity: 0, duration: 0.8, ease: 'back.out(1.6)' }, 0.95)
         .from('.icon-strip__item', { y: 24, opacity: 0, duration: 0.6, stagger: 0.08 }, 0.9);
 
-      gsap.to('.hero__phone .phone-frame', { y: -12, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.4 });
-      gsap.to('.hero__receipt', { rotate: -1, y: -6, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.8 });
-      root.querySelectorAll('.say-chip').forEach((chip, i) => {
-        gsap.to(chip, { y: i % 2 ? 5 : -5, duration: 2.2 + i * 0.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.6 });
-      });
-
       const heroScroll: ScrollTrigger.Vars = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 };
       gsap.to('.hero__phone', { yPercent: -12, ease: 'none', scrollTrigger: heroScroll });
       gsap.to('.hero__chips', { y: -110, ease: 'none', scrollTrigger: heroScroll });
@@ -92,16 +86,6 @@ export function useMotionAnimations(rootRef: RefObject<HTMLDivElement | null>): 
           stagger: 0.05,
           scrollTrigger: { trigger: el, start: 'top 85%', once: true },
         });
-      });
-
-      gsap.from('.ask-cloud li', {
-        scale: 0.4,
-        y: 30,
-        opacity: 0,
-        duration: 0.55,
-        stagger: { each: 0.05, from: 'center' },
-        ease: 'back.out(2.4)',
-        scrollTrigger: { trigger: '.ask-cloud', start: 'top 85%', once: true },
       });
 
       gsap.fromTo(
@@ -223,7 +207,12 @@ export function useMotionAnimations(rootRef: RefObject<HTMLDivElement | null>): 
       });
     }, root);
 
+    const refreshRaf = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
     return () => {
+      cancelAnimationFrame(refreshRaf);
       ctx.revert();
       amountSnapshots.forEach(({ el, originalText }) => {
         el.textContent = originalText;

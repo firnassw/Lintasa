@@ -29,9 +29,9 @@ export function BookingStatusSection({ onZoom }: BookingStatusSectionProps) {
   };
 
   return (
-    <section className="scene scene--pink overflow-clip bg-pink py-32 text-ink max-[42rem]:py-16" id="booking" data-header-theme="pink">
-      <div className="container-shell grid grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-center gap-24 max-[68rem]:grid-cols-1">
-        <div className="flex flex-col items-start gap-6" data-reveal>
+    <section className="scene scene--pink overflow-clip bg-pink py-32 text-ink max-[42rem]:py-12" id="booking" data-header-theme="pink">
+      <div className="container-shell grid grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-center gap-24 max-[68rem]:grid-cols-1 max-[68rem]:gap-10">
+        <div className="flex flex-col items-start gap-6 max-[42rem]:gap-4" data-reveal>
           <p className="inline-flex items-center gap-2 text-sm font-semibold text-ink-on-pastel">
             <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true">
               <rect x={3} y={5} width={18} height={16} rx={3} fill="none" stroke="currentColor" strokeWidth={2} />
@@ -42,13 +42,13 @@ export function BookingStatusSection({ onZoom }: BookingStatusSectionProps) {
           <SplitHeading
             as="h2"
             text="Jadwal besok udah pasti?"
-            className="quote max-w-[13ch] text-[clamp(2.75rem,5.8vw,5.25rem)] leading-[0.95]"
+            className="quote max-w-[13ch] text-[clamp(2.25rem,5.8vw,5.25rem)] leading-[0.95]"
           />
-          <p className="max-w-[46ch] text-[var(--text-lead)] leading-[1.55] text-ink-on-pastel">
+          <p className="max-w-[46ch] text-[var(--text-lead)] leading-[1.55] text-ink-on-pastel max-[42rem]:text-base">
             Selama klinik belum mengonfirmasi, booking Anda ditulis Pending. Begitu dikonfirmasi, statusnya berubah jadi Confirmed. Tidak ada &quot;berhasil&quot; palsu, jadi Anda tidak datang sia-sia.
           </p>
 
-          <div className="flex flex-wrap gap-3" role="group" aria-label="Ubah pratinjau status booking">
+          <div className="flex flex-wrap gap-3 max-[42rem]:grid max-[42rem]:w-full max-[42rem]:grid-cols-2" role="group" aria-label="Ubah pratinjau status booking">
             {(['pending', 'confirmed'] as const).map((key) => {
               const cfg = BOOKING_STATES[key];
               const pressed = status === key;
@@ -58,7 +58,7 @@ export function BookingStatusSection({ onZoom }: BookingStatusSectionProps) {
                   type="button"
                   aria-pressed={pressed}
                   onClick={() => handleStateChange(key)}
-                  className={`inline-flex min-h-[48px] items-center gap-2 rounded-full border-2 bg-surface px-6 font-body text-base font-semibold text-ink ${
+                  className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 bg-surface px-6 font-body text-base font-semibold text-ink max-[42rem]:px-4 max-[42rem]:text-sm ${
                     pressed ? 'border-charcoal' : 'border-transparent'
                   }`}
                 >
@@ -78,13 +78,14 @@ export function BookingStatusSection({ onZoom }: BookingStatusSectionProps) {
           </p>
         </div>
 
-        <div className="flex justify-center max-[68rem]:-order-1" data-reveal>
-          <div className="w-full max-w-[290px]">
+        <div className="flex justify-center" data-reveal>
+          <div className="w-full max-w-[290px] max-[42rem]:max-w-[236px]">
             <PhoneFrame
               src={currentState.file}
               alt={currentState.alt}
               zoomTitle={currentState.title}
               ariaLabel="Perbesar layar status booking"
+              cursorLabel="Perbesar"
               imgRef={phoneImgRef}
               onZoom={onZoom}
             />

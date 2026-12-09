@@ -3,8 +3,8 @@ import { SplitHeading } from './SplitHeading';
 
 export function FaqSection() {
   return (
-    <section className="py-32 max-[42rem]:py-16" id="tanya" data-header-theme="light">
-      <div className="container-shell grid grid-cols-[minmax(0,4fr)_minmax(0,8fr)] items-start gap-16 max-[68rem]:grid-cols-1">
+    <section className="py-32 max-[42rem]:py-12" id="tanya" data-header-theme="light">
+      <div className="container-shell grid grid-cols-[minmax(0,4fr)_minmax(0,8fr)] items-start gap-16 max-[68rem]:grid-cols-1 max-[68rem]:gap-8">
         <div className="sticky top-24 max-[68rem]:static" data-reveal>
           <SplitHeading
             as="h2"
